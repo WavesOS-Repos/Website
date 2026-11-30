@@ -26,6 +26,7 @@ import { SiDiscord, SiGithub, SiReddit } from 'react-icons/si';
 import { localArchiveFilename } from './download-source';
 import { DesktopPreview } from './DesktopPreview';
 import { AtomOrbit } from './AtomOrbit';
+import { useBouncyScroll, useRevealOnScroll } from './use-motion';
 import { Button } from '@/components/ui/button';
 
 const GITHUB_ZIP_URL = 'https://github.com/WavesOS-Repos/WavesHyprland/archive/refs/heads/main.zip';
@@ -70,6 +71,9 @@ function Home() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
   }, [isDark]);
+
+  useRevealOnScroll();
+  useBouncyScroll();
 
   const toggleTheme = () => setIsDark((value) => {
     const next = !value;
