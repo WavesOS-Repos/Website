@@ -4,6 +4,7 @@ import {
   ArrowDownToLine,
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Check,
   ChevronDown,
   FileCode2,
@@ -34,6 +35,7 @@ const ZIP_URL = localArchiveFilename
   ? `${import.meta.env.BASE_URL}downloads/${encodeURIComponent(localArchiveFilename)}`
   : GITHUB_ZIP_URL;
 const SOURCE_URL = 'https://github.com/WavesOS-Repos/WavesHyprland';
+const DOCS_URL = 'https://docs.wavesos.org';
 const DISCORD_URL = 'https://discord.gg/y3p9J4z75';
 const REDDIT_URL = 'https://www.reddit.com/r/WavesOS/';
 const DOWNLOAD_FILENAME = localArchiveFilename ?? undefined;
@@ -135,6 +137,9 @@ function Home() {
           <div className="hero-buttons">
             <a className="button" href={ZIP_URL} download={DOWNLOAD_FILENAME} data-testid="link-download-hero">
               Download the installer <ArrowDownToLine size={16} />
+            </a>
+            <a className="button outline" href={DOCS_URL} {...external} data-testid="link-docs-hero">
+              Deep Documentation <BookOpen size={15} />
             </a>
             <a className="button outline" href={SOURCE_URL} {...external} data-testid="link-source-hero">
               View source <ArrowUpRight size={15} />
@@ -338,6 +343,9 @@ function Home() {
           <div className="closing-action">
             <a className="button" href={ZIP_URL} download={DOWNLOAD_FILENAME} data-testid="link-download-final">
               Get WavesOS <ArrowRight size={16} />
+            </a>
+            <a className="button outline" href={DOCS_URL} {...external} data-testid="link-docs-final">
+              Deep Documentation <BookOpen size={16} />
             </a>
             <span>Open source · Arch Linux · Hyprland</span>
           </div>
