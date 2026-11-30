@@ -62,11 +62,15 @@ export function useRevealOnScroll() {
           }
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
     );
 
     targets.forEach((el) => {
       if (!revealed.has(el)) observer.observe(el);
+    });
+
+    requestAnimationFrame(() => {
+      document.documentElement.classList.add('reveal-ready');
     });
 
     return () => observer.disconnect();
