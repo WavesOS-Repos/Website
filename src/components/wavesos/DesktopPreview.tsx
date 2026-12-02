@@ -15,18 +15,16 @@ export function DesktopPreview({ media: mediaProp, categories = previewCategorie
   const item = media[index] ?? media[0];
 
   useEffect(() => {
-    const linkEls: HTMLLinkElement[] = [];
-    for (const m of media) {
-      if (m.kind !== 'image') continue;
-      const link = document.createElement('link');
-      link.rel = 'preload';
-      link.as = 'image';
-      link.href = m.src;
-      document.head.appendChild(link);
-      linkEls.push(link);
-    }
-    return () => { linkEls.forEach((el) => el.remove()); };
-  }, [media]);
+    // Preload only the next slide so advancing feels instant.
+    const next = media[index + 1];
+    if (!next || next.kind !== 'image') return;
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.as = 'image';
+    link.href = next.src;
+    document.head.appendChild(link);
+    return () => { link.remove(); };
+  }, [media, index]);
 
   const move = (step: number) => {
     setDirection(step);
