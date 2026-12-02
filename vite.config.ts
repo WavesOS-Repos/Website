@@ -12,6 +12,10 @@ export default defineConfig({
   },
   server: {
     host: true,
-    hmr: { overlay: true },
+    allowedHosts: ['wavesos.org', 'www.wavesos.org', '.wavesos.org'],
+  },
+  preview: {
+    host: true,
+    allowedHosts: ['wavesos.org', 'www.wavesos.org', '.wavesos.org'],
   },
 });
